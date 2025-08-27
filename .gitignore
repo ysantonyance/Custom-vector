@@ -1,0 +1,13 @@
+# Visual studio files
+.vs/
+x64/
+Debug/
+Release/
+*.user
+*.suo
+*.aps
+*.pch
+*.sdf
+*.opensdf
+*.VC.db
+
