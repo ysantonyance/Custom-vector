@@ -289,18 +289,124 @@ public:
 		for (int i = 0; i < length; i++)
 			this->data[i] = original.data[i];
 	}
+	void Clear() {
+		delete[] data;
+		data = nullptr;
+		length = 0;
+		capacity = 0;
+	}
+
+	unsigned int GetLength() const {
+		return length;
+	}
+
+	unsigned int GetCapacity() const
+	{
+		return capacity;
+	}
+
+	int* GetData() const
+	{
+		return data;
+	}
+
+	//hw
+	Array& operator = (const Array& a)
+	{
+		this->length = a.length;
+
+		if (this->data != nullptr)
+		{
+			delete[] this->data;
+		}
+
+		this->data = new int[a.length];
+
+		for (int i = 0; i < a.length; i++)
+		{
+			this->data[i] = a.data[i];
+		}
+
+		return *this;
+	}
+
+	bool operator ==(const Array& a)
+	{
+		for (int i = 0; i < length; i++)
+		{
+			if (this->data[i] == a.data[i])
+				return true;
+			else
+				return false;
+		}
+	}
+
+	bool operator != (const Array & a)
+	{
+		for (int i = 0; i < length; i++)
+		{
+			if (this->data[i] != a.data[i])
+				return true;
+			else
+				return false;
+		}
+	}
+
+	int& operator [](int index)
+	{
+		return data[index];
+	}
 };
+
+// загальний синтаксис як зробити перевантаження у вигляді глобальної функції
+
+// тип_результату operator значок_операції (параметри) {
+	// список дій
+// }
+
+void operator +=(Array& a, int value) {
+	cout << "HELLO FROM += function !!!\n";
+	a.AddToBack(value);
+}
+
+// не можна зробити первантаження для вже існуючих операндів
+//void operator << (ostream& os, const int& a) {
+//	cout << "cout << !!!\n";
+//}
+
+ostream& operator << (ostream& cout, const Array& a) {
+	// cout << "cout << !!!\n";
+	a.Print();
+	return cout;
+}
+
+void operator >> (istream& cin, Array& a) {
+	cout << "cin >> !!!\n";
+	// a.Array::~Array(); // явний виклик деструктора
+	// a.Clear();
+	while (a.GetLength() > 0) {
+		a.RemoveFromBack();
+	}
+	int count;
+	cout << "How many elements do you need? ";
+	cin >> count; // 5
+	for (int i = 0; i < count; i++)
+	{
+		int value;
+		cout << "Please, enter value for element # " << i << ": ";
+		cin >> value;
+		a.AddToBack(value);
+	}
+}
 
 int main() {
 	SetConsoleOutputCP(1251);
 	srand(time(0));
 
 	Array a;
+	//Array b;
+	//cin >> a;
+	// operator >> (cin, a);
 
-	for (int i = 0; i < 11; i++) {
-		a.AddToFront(i);
-	}
-	a.Print();
-	a.RemoveByValue(4);
-	a.Print();
+	cout << a;
 }
